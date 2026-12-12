@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Küchenübersicht - Essenswünsche vom {{ date_filter.split('-')[2] }}.{{ date_filter.split('-')[1] }}.{{ date_filter.split('-')[0] }}</title>
+    <title>Küchenübersicht {{ date_filter.split('-')[2] }}.{{ date_filter.split('-')[1] }}.{{ date_filter.split('-')[0] }} | Essenswunscherfassung</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
         /* Druck-Anpassung */
@@ -72,7 +72,7 @@
 <body>
 <div class="header">
     <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
-    <h1>Küchenübersicht - Essenswünsche vom {{ date_filter.split('-')[2] }}.{{ date_filter.split('-')[1] }}.{{ date_filter.split('-')[0] }}</h1>
+    <h1>Küchenübersicht - {{ date_filter.split('-')[2] }}.{{ date_filter.split('-')[1] }}.{{ date_filter.split('-')[0] }}</h1>
 </div>
 <div class="main-section">
     <form method="GET" action="/overview" class="filter-form" onchange="event.preventDefault(); this.closest('form').submit();">
@@ -82,9 +82,9 @@
         </div>
     </form>
     <div class="button-bar">
-        <a href="/" class="secondary">← Zurück</a>
-        <a onclick="event.preventDefault(); druckeMittagessen();">Übersicht Mittagessen drucken ↩</a>
-        <a onclick="event.preventDefault(); druckeAbendessen();">Übersicht Abendessen drucken ↩</a>
+        <a href="/" class="secondary">← Zur Startseite</a>
+        <a onclick="event.preventDefault(); druckeMittagessen();">Mittagessen drucken ↩</a>
+        <a onclick="event.preventDefault(); druckeAbendessen();">Abendessen drucken ↩</a>
     </div>
     <br>
     <div class="lunch-section">
@@ -137,10 +137,10 @@
 
         </table>
         <br>
-        <h3>Insgesamt (Mittagessen)</h3>
+        <h3>Gesamtübersicht Mittagessen</h3>
         <table>
             <tr>
-                <th>Auswahl</th>
+                <th>Menü</th>
                 <th>Anzahl</th>
             </tr>
 
@@ -201,10 +201,10 @@
 
         </table>
         <br>
-        <h3>Insgesamt (Abendessen)</h3>
+        <h3>Gesamtübersicht Abendessen</h3>
         <table>
             <tr>
-                <th>Auswahl</th>
+                <th>Menü</th>
                 <th>Anzahl</th>
             </tr>
 

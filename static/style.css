@@ -89,8 +89,8 @@ h1 {
    ========================================================================== */
 
 .home-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
@@ -129,10 +129,10 @@ h1 {
     background-color: var(--accent-blue-light);
     color: var(--accent-blue-text);
     text-align: center;
-    padding: 10px 0;
+    padding: 14px 25px;
     font-weight: bold;
     width: 100%;
-    margin: auto;
+    margin: 0 auto;
 }
 
 ul {
@@ -165,18 +165,20 @@ li {
 
 
 /* ==========================================================================
-   STATUS-BADGES (Bestellstatus-Anzeige)
+   BADGES (Status-Anzeige)
    ========================================================================== */
 
 .status-pending, 
-.status-finished {
+.status-finished,
+.status-progress {
     font-size: 13px;
     font-weight: bold;
     padding: .3rem 1rem;
     border-radius: 5rem;
 }
 
-.status-pending {
+.status-pending,
+.status-progress {
     background-color: var(--status-pending-bg);
     color: var(--status-pending-color);
 }
@@ -234,7 +236,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     display: flex;
     width: 100%;
     gap: var(--gap-sm);
-    margin-bottom: var(--gap-sm);
+    margin-bottom: 24px;
 }
 
 .button-bar > a, .button-bar > button {
@@ -496,4 +498,64 @@ form.modal-actions {
 
 .danger-button:hover {
     background-color: #9b2c2c;
+}
+
+.version-span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   FORTSCHRITTSLEISTE
+   ========================================================================== */
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    appearance: none;
+    border: none;
+    background-color: var(--neutral-gray);
+}
+
+.progress-bar::-webkit-progress-bar {
+    background-color: var(--neutral-gray);
+    border-radius: 999px;
+}
+
+.progress-bar::-webkit-progress-value {
+    background-color: var(--wetterstein-blue);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.progress-bar::-moz-progress-bar {
+    background-color: var(--wetterstein-blue);
+    border-radius: 999px;
+}
+
+.progress-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-wrapper > span:first-child {
+    font-size: 16px;
+}
+
+.list-title.is-complete .progress-bar {
+    background-color: var(--status-success-color);
+}
+
+.list-title.is-complete .progress-bar {
+    background-color: var(--status-success-color);
+}
+
+.list-title.is-complete .status-progress {
+    background-color: var(--status-success-bg);
+    color: var(--status-success-color);
 }

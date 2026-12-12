@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ruhesitz Wetterstein - Digitale Essenswunscherfassung</title>
+    <title>Startseite | Essenswunscherfassung</title>
     <link
     rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
@@ -11,17 +11,17 @@
 <body>
     <div class="header">
         <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
-        <h1>Digitale Essenswunscherfassung</h1>
+        <h1>Essenswunscherfassung</h1>
     </div>
     <div class="main-section">
         <div class="home-actions">
             <div class="action-card">
-                <h2>Essenswunscherfassung</h2>
-                <a href="/entry">Bestellungen erfassen →</a>
+                <h2>Essenswünsche</h2>
+                <a href="/entry">Essenswünsche erfassen →</a>
             </div>
             <div class="action-card">
                 <h2>Küche</h2>
-                <a href="/overview">Zur Küchenübersicht →</a>
+                <a href="/overview">Küchenübersicht öffnen →</a>
             </div>
             <div class="action-card">
                 <h2>Bewohnerverwaltung</h2>
@@ -32,7 +32,7 @@
                 <a href="{{ url_for('static', filename='files/handbuch.pdf')}}" download="Benutzerhandbuch">Benutzerhandbuch herunterladen →</a>
             </div>
         </div>
-        <span>v1.5.0</span>
+        <span class="version-span">v1.5.0</span>
     </div>  
 </body>
 </html>

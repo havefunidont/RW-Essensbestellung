@@ -234,12 +234,18 @@ def entry():
         zeiger.execute(query, params)
         raw_residents = zeiger.fetchall()
 
+        total_wish_count = len(raw_residents) # Anzahl aller Bewohner die zum Filter passen
+        recorded_wish_count = 0 # Anzahl der Bewohner mit erfasstem Wunsch
+
         residents = []
         for r in raw_residents:
             res_dict = dict(r)
             is_done = res_dict["order_count"] >= 7
             res_dict["done"] = is_done
             res_dict["summary"] = "Erfasst" if res_dict["order_count"] > 0 else ""
+
+            if res_dict["order_count"] > 0:
+                recorded_wish_count += 1 # Bewohner mit mit mind. 1 erfassten Bestellungen zählen
 
             if status_filter == "erledigt" and not is_done:
                 continue
@@ -258,7 +264,9 @@ def entry():
         status_filter=status_filter,
         week_options=week_options,
         selected_week=selected_week,
-        date_filter=start_date.isoformat()
+        date_filter=start_date.isoformat(),
+        total_wish_count=total_wish_count,
+        recorded_wish_count=recorded_wish_count
     )
 
 @app.route("/administration")

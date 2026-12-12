@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Essenserfassung - Bestellungen erfassen</title>
+    <title>Essenswünsche erfassen | Essenswunscherfassung</title>
     <link
     rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
@@ -11,7 +11,7 @@
 <body>
     <div class="header">
         <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo Ruhesitz Wetterstein" width="300">
-        <h1>Essenswunscherfassung - Bestellungen erfassen</h1>
+        <h1>Essenswünsche erfassen</h1>
     </div>
     <div class="main-section">
     <form method="GET" action="/entry" class="filter-form" onchange="this.submit()">
@@ -48,13 +48,18 @@
     </form>
 
     <div class="button-bar">
-        <a class="secondary" href="/">← Zurück</a>
+        <a class="secondary" href="/">← Zur Startseite</a>
     </div>
 
     <br>
     <ul>
-        <div class="list-title">
-            Liste der Bewohner
+        <div class="list-title {% if recorded_wish_count == total_wish_count and total_wish_count > 0 %}is-complete{% endif %}">
+            <!--Fortschrittsleiste-->
+            <div class="progress-wrapper">
+                <span>Bewohnerübersicht</span>
+                <span class="status-progress">{{ recorded_wish_count }} von {{ total_wish_count }} erfasst • {{ ((recorded_wish_count / total_wish_count) * 100) | round | int if total_wish_count > 0 else 0 }}%</span>
+                <progress class="progress-bar" id="record-progress" value="{{ ((recorded_wish_count / total_wish_count) * 100) | round | int if total_wish_count > 0 else 0 }}" max="100"></progress>
+            </div>
         </div>
         {% for resident in residents %}
             <li>
