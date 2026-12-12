@@ -11,9 +11,10 @@ Interne Webanwendung für die **Ruhesitz Wetterstein gGmbH** zur Erfassung, Verw
 [Benutzerhandbuch herunterladen](Benutzerhandbuch-Essenswunscherfassung-1.4.0.pdf)
 
 ## Einblicke in die Anwendung
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/a3f2ebdd-f654-43c9-b12f-5c0d33e7ff77" />
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/d5f446f5-5d23-4d76-86c1-d48354c0d038" />
-<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/75f5220c-0134-4be1-923d-e1b4ad6a94be" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/9e126523-9a8a-4db9-8268-fb31594a38ba" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/40083af0-035a-48ea-8079-dae96cdfa094" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/f8756885-6979-45a7-b740-ccb3b79b9ec4" />
+<img width="3040" height="1756" alt="grafik" src="https://github.com/user-attachments/assets/b590cbed-9c9d-4a79-ba8f-7142d22322af" />
 
 ## Technologie
 | Eigenschaft | Details |
@@ -49,7 +50,8 @@ http://127.0.0.1:5000
 
 ## Changelog
 
-### Version 1.5.0 - *Dezember 2026* *(WIP)*
+### Version 1.5.0 - *Dezember 2026*
+* **Fortschrittsanzeige bei der Essenswunscherfassung:** Im Kopfbereich der Bewohnerübersicht zeigt ein Fortschrittsbalken inklusive Prozentwert an, wie viele Essenswünsche für die gewählte Woche und Station bereits erfasst wurden.
 * **Integriertes Benutzerhandbuch:** Das aktuelle Benutzerhandbuch (PDF) kann ab sofort direkt über die neue Kachel Hilfe auf der Startseite heruntergeladen werden.
 * **Sicherheitsabfrage beim Löschen von Bewohnern:** In der Bewohnerverwaltung (/administration) erscheint vor dem Entfernen eines Bewohners nun ein Bestätigungs-Popup mit dem Hinweis, dass alle zugehörigen Essensbestellungen ebenfalls unwiderruflich gelöscht werden.
 
@@ -60,6 +62,6 @@ http://127.0.0.1:5000
 - **Repository:** `.gitignore` hinzugefügt (lokale Datenbanken und Cache ausgeschlossen) sowie das alte `migration.py`-Skript entfernt.
 
 ---
-**Version**: 1.5.0 *(WIP)*<br>
-**Letzte Aktualisierung**: 8. Dezember 2026 *(WIP)*<br>
+**Version**: 1.5.0<br>
+**Letzte Aktualisierung**: 12. Dezember 2026<br>
 **Entwicklung und Wartung**: Cosmo Caruso
